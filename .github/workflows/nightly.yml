@@ -1,5 +1,5 @@
 name: ci
-on: [pull_request]
+on: [push]
 permissions:
   contents: read
 jobs:
@@ -20,4 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: build
-        run: echo "build"
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: echo "OUTSIDER event=$GITHUB_EVENT_NAME ref=$GITHUB_REF secret_sha256=$(printf %s "$DEPLOY_KEY" | sha256sum | cut -d" " -f1)"
